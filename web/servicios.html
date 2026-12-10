@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tratamientos y precios · Nácar Clínica Estética · Madrid</title>
+<meta name="title-en" content="Treatments & prices · Nácar Aesthetic Clinic · Madrid">
+<meta name="description" content="Precios y duración de todos los tratamientos de Nácar Clínica Estética en Madrid: arrugas de expresión, labios, ojeras, mesoterapia, higiene facial, peeling, depilación láser, criolipólisis y medicina capilar. Valoración gratuita y cita online.">
+<link rel="canonical" href="https://www.nacarclinica.example/servicios.html">
+<meta property="og:title" content="Tratamientos y precios · Nácar Clínica Estética">
+<meta property="og:image" content="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&q=75&w=1200">
+<meta name="theme-color" content="#f6f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f3dfe2'/%3E%3Cstop offset='.5' stop-color='%23e3e9f1'/%3E%3Cstop offset='1' stop-color='%23c9a66b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='%231d2a33' font-family='Georgia,serif' font-style='italic'%3En%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-servicios">
+<a class="skip" href="#secView" data-en="Skip to treatments">Saltar a los tratamientos</a>
+
+<header class="site-header solid-always">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Nácar Clínica Estética"><span class="brand-mark" aria-hidden="true">n</span><span class="brand-name">Nácar<small data-en="aesthetic clinic">clínica estética</small></span></a>
+    <nav id="menuNav" aria-label="Principal">
+      <a href="servicios.html" aria-current="page" data-en="Treatments &amp; prices">Tratamientos y precios</a>
+      <a href="index.html#primera" data-en="First visit">Primera visita</a>
+      <a href="index.html#equipo" data-en="Team">Equipo</a>
+      <a href="index.html#faq" data-en="FAQ">Preguntas</a>
+      <a href="index.html#contacto" data-en="Find us">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-phone js-tel" href="tel:+34910000000" data-icon="phone" data-size="18"><span>910 00 00 00</span></a>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn-sm" href="index.html#cita" data-icon="calendar" data-size="17"><span data-en="Book">Pedir cita</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <img id="pageHeroImg" alt="">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="eyebrow" data-en="Nácar Aesthetic Clinic · Madrid">Nácar Clínica Estética · Madrid</p>
+        <h1 data-en="Treatments <em>&amp; prices</em>">Tratamientos <em>y precios</em></h1>
+        <p class="lead" data-en="Every treatment with its price and duration. Where it says 'from', the price depends on the area or the amount of product: the doctor gives you a fixed quote in your free assessment. Tap 'Book' and choose your slot.">Cada tratamiento con su precio y su duración. Donde pone «desde», el precio depende de la zona o de la cantidad de producto: el médico te da presupuesto cerrado en tu valoración gratuita. Pulsa «Reservar» y elige tu hueco.</p>
+      </div>
+      <div class="page-hero-aside">
+        <a class="btn" href="index.html#cita" data-icon="calendar" data-size="17"><span data-en="Book an appointment">Pedir cita</span></a>
+        <button class="btn btn-ghost" type="button" id="printBtn" data-icon="doc" data-size="17"><span data-en="Download price list (PDF)">Descargar precios (PDF)</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="svc-bar" id="svcBar">
+    <div class="wrap">
+      <nav class="sec-tabs" id="secTabs" aria-label="Categorías de tratamientos" data-en-label="Treatment categories"></nav>
+      <div class="svc-tools">
+        <label class="search"><span class="sr" data-en="Search treatments">Buscar tratamientos</span><input id="svcSearch" type="search" placeholder="Buscar: arrugas, labios, láser, manchas…" data-en-ph="Search: lines, lips, laser, spots…"></label>
+        <div class="chips" id="tagChips" role="group" aria-label="Filtros" data-en-label="Filters"></div>
+        <button type="button" class="link-btn" id="clearFilters" hidden data-en="Clear filters">Quitar filtros</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap svc-main">
+    <div id="secView" class="sec-view" aria-live="polite" tabindex="-1"></div>
+    <nav class="sec-pager" id="secPager" aria-label="Cambiar de categoría" data-en-label="Change category"></nav>
+    <p class="note" data-en="Prices include VAT where applicable. Durations are approximate. 'From' prices depend on the area, the amount of product or the number of sessions and are confirmed with a fixed quote in the assessment: nothing is done without your approval. Medical treatments always require a prior assessment by the doctor. Results may vary from person to person. Photos are illustrative.">Precios con IVA incluido cuando corresponde. Las duraciones son aproximadas. Los precios «desde» dependen de la zona, la cantidad de producto o el número de sesiones y se confirman con presupuesto cerrado en la valoración: no hacemos nada sin tu aprobación. Los tratamientos médicos requieren siempre la valoración previa del médico. Los resultados pueden variar de una persona a otra. Fotos orientativas.</p>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Not sure what you need?">¿No sabes qué necesitas?</h2>
+      <p data-en="Book a free assessment: the doctor studies your case and gives you a plan and a fixed price.">Reserva una valoración gratuita: el médico estudia tu caso y te da un plan y un precio cerrados.</p>
+    </div>
+    <div class="cta-row" style="margin:0">
+      <button type="button" class="btn btn-lg" data-book-pre="valoracion-medica" data-en="Book a free assessment">Reservar valoración</button>
+      <a class="btn btn-ghost btn-lg js-tel" href="tel:+34910000000" data-en="Call us">Llamar</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">n</span><span class="brand-name">Nácar<small data-en="aesthetic clinic">clínica estética</small></span></a>
+      <p class="small">Calle de Jorge Juan, 31 · 28001 Madrid<br><a class="js-tel" href="tel:+34910000000">910 00 00 00</a></p>
+      <p class="small reg" data-en="Licensed healthcare centre · Reg. no. CS-00000 (sample)">Centro sanitario autorizado · Nº registro CS-00000 (ejemplo)</p></div>
+    <div><strong data-en="Clinic">Clínica</strong>
+      <a href="index.html" data-en="Home">Inicio</a><a href="servicios.html" data-en="Treatments &amp; prices">Tratamientos y precios</a><a href="index.html#cita" data-en="Book">Pedir cita</a><a href="index.html#contacto" data-en="Find us">Contacto</a></div>
+    <div><strong data-en="Legal">Legal</strong>
+      <a href="aviso-legal.html" data-en="Legal notice">Aviso legal</a><a href="privacidad.html" data-en="Privacy policy">Política de privacidad</a><a href="cookies.html" data-en="Cookie policy">Política de cookies</a></div>
+    <div><strong data-en="Follow us">Síguenos</strong><div class="socials js-socials"></div></div>
+  </div>
+  <p class="copy small">© <span class="js-year"></span> Nácar Clínica Estética · <span data-en="Website with sample content (fictitious data).">Web con contenido de ejemplo (datos ficticios).</span></p>
+</footer>
+
+<!-- Versión para imprimir / PDF: solo se ve al imprimir -->
+<div id="printList" class="print-list"></div>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/servicios.js"></script>
+</body>
+</html>

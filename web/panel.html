@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de la clínica · Nácar Clínica Estética</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f3dfe2'/%3E%3Cstop offset='.5' stop-color='%23e3e9f1'/%3E%3Cstop offset='1' stop-color='%23c9a66b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='%231d2a33' font-family='Georgia,serif' font-style='italic'%3En%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<!-- Acceso -->
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-card">
+    <span class="mark">n</span>
+    <h1>Panel de la clínica</h1>
+    <p class="muted">Nácar Clínica Estética</p>
+    <label>PIN de acceso<input type="password" name="pin" inputmode="numeric" autocomplete="current-password" required autofocus></label>
+    <p class="err" id="loginErr" hidden></p>
+    <button class="btn primary block" type="submit">Entrar</button>
+    <p class="muted tiny">Demo: PIN 1234</p>
+  </form>
+</section>
+
+<!-- App -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><span class="mark">n</span><div><strong>Nácar</strong><span>Panel de la clínica</span></div></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="agenda" aria-selected="true">Agenda</button>
+      <button role="tab" data-tab="equipo" aria-selected="false">Equipo</button>
+      <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
+    </nav>
+    <div class="top-actions">
+      <span class="live" id="live" title="Se actualiza sola cada pocos segundos"><i></i><span>En directo</span></span>
+      <a class="btn ghost sm" href="./" target="_blank" rel="noopener">Ver web</a>
+      <button class="btn primary" type="button" id="newRes">+ Nueva cita</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- AGENDA -->
+    <section id="tab-agenda" class="tab-panel">
+      <div class="daybar">
+        <button class="icon" type="button" id="prevDay" aria-label="Día anterior">‹</button>
+        <input type="date" id="dayPick" aria-label="Fecha">
+        <button class="icon" type="button" id="nextDay" aria-label="Día siguiente">›</button>
+        <button class="btn ghost sm" type="button" id="todayBtn">Hoy</button>
+        <h2 id="dayTitle"></h2>
+      </div>
+      <div class="week" id="week"></div>
+
+      <div class="kpis" id="kpis"></div>
+      <div class="alert" id="pendingBox" hidden></div>
+
+      <div class="duo">
+        <div class="panel care" id="remindBox">
+          <div class="panel-head"><h3>Recordatorios</h3><span class="muted tiny" id="remindSub"></span></div>
+          <div id="remindList"></div>
+        </div>
+        <div class="panel care" id="followBox">
+          <div class="panel-head"><h3>Seguimientos</h3><span class="muted tiny">Revisiones y siguientes sesiones que tocan esta semana, de pacientes que aún no tienen cita.</span></div>
+          <div id="followList"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Agenda por profesional</h3><span class="muted tiny" id="occLegend"></span></div>
+        <div id="occ" class="occ-wrap"></div>
+      </div>
+
+      <div class="panel list-panel">
+        <div class="panel-head">
+          <h3>Pacientes del día</h3>
+          <div class="filters">
+            <select id="staffFilter" aria-label="Profesional"><option value="">Toda la clínica</option></select>
+            <input type="search" id="q" placeholder="Buscar nombre, teléfono, tratamiento…" aria-label="Buscar">
+            <label class="chk"><input type="checkbox" id="showCancelled"> Ver canceladas</label>
+          </div>
+        </div>
+        <div id="resList"></div>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="tab-equipo" class="tab-panel" hidden>
+      <div class="zone-sum" id="staffSum"></div>
+      <div class="team-grid">
+        <div class="panel">
+          <div class="panel-head"><h3>Equipo</h3><span class="muted tiny">Cada profesional solo recibe los tratamientos de sus especialidades y los días que trabaja. Los inyectables y la valoración médica, solo médicos. Sin especialidades (p. ej. recepción) no recibe citas.</span></div>
+          <div id="staffList"></div>
+        </div>
+        <form class="panel form" id="staffForm">
+          <h3 id="staffFormTitle">Añadir persona</h3>
+          <input type="hidden" name="id">
+          <label>Nombre y apellido<input name="nombre" required maxlength="60" placeholder="Ej.: Dra. Lucía Ferrer"></label>
+          <label>Puesto<input name="rol" maxlength="60" placeholder="Médica estética, enfermera, esteticista…"></label>
+          <fieldset class="checks"><legend>Especialidades (qué tratamientos puede hacer)</legend><div id="catChecks"></div></fieldset>
+          <fieldset class="checks"><legend>Días que no trabaja</legend><div id="dayChecks" class="days"></div></fieldset>
+          <label class="chk"><input type="checkbox" name="activo" checked> Activo/a (recibe citas)</label>
+          <p class="err" id="staffErr" hidden></p>
+          <div class="row-btns">
+            <button class="btn primary" type="submit">Guardar</button>
+            <button class="btn ghost" type="button" id="staffCancel" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="tab-ajustes" class="tab-panel" hidden>
+      <form class="panel form narrow" id="settingsForm">
+        <h3>Reglas de las citas</h3>
+        <p class="muted">Las usan el formulario de la web, el asistente (web, WhatsApp y teléfono) y la asignación automática de profesional. La duración de cada tratamiento sale del catálogo (en <code>web/js/data.js</code>).</p>
+        <label>Cada cuántos minutos se ofrecen horas<input type="number" name="intervaloMin" min="5" max="60" step="5"></label>
+        <label>Margen entre pacientes del mismo profesional (min)<input type="number" name="margenMin" min="0" max="60" step="5"><small class="muted">Limpieza y preparación de la cabina antes del siguiente paciente.</small></label>
+        <label>Antelación mínima para pedir cita online (min)<input type="number" name="antelacionMinMin" min="0" max="1440" step="15"></label>
+        <label>Duración máxima que se confirma sola (min)<input type="number" name="duracionMaxAgenteMin" min="30" max="600" step="15"><small class="muted">Los tratamientos más largos, y los que requieren valoración médica previa (hilos tensores, rinomodelación, bioestimuladores…), quedan como «pendientes» para que los confirméis vosotros.</small></label>
+        <p class="err" id="settingsErr" hidden></p>
+        <button class="btn primary" type="submit">Guardar ajustes</button>
+      </form>
+      <div class="panel narrow">
+        <h3>Datos de demostración</h3>
+        <p class="muted">Borra todas las citas y el equipo actuales y vuelve a cargar los datos de ejemplo. Útil antes de una presentación.</p>
+        <button class="btn danger" type="button" id="resetDemo">Restablecer datos de demo</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal de cita -->
+<dialog id="resDlg" class="dlg">
+  <form id="resForm" method="dialog">
+    <div class="dlg-head"><h3 id="resTitle">Nueva cita</h3><button class="icon" type="button" data-close aria-label="Cerrar">×</button></div>
+    <p class="meta" id="resMeta"></p>
+    <div class="g3">
+      <label>Fecha<input type="date" name="fecha" required></label>
+      <label>Hora<input type="time" name="hora" required list="timeList" step="300"></label>
+      <label>Duración (min)<input type="number" name="duracion" min="5" max="600" step="5" required></label>
+    </div>
+    <datalist id="timeList"></datalist>
+    <fieldset class="svc-pick">
+      <legend>Tratamientos</legend>
+      <div id="svcPick" class="svc-grid"></div>
+      <p class="tiny total" id="svcTotal"></p>
+    </fieldset>
+    <div class="g2">
+      <label>Profesional<select name="profesional"></select></label>
+      <label>Estado<select name="estado">
+        <option value="confirmada">Confirmada</option><option value="pendiente">Pendiente (valoración)</option><option value="en_clinica">En clínica</option>
+        <option value="realizada">Realizada</option><option value="no_presentado">No vino</option><option value="cancelada">Cancelada</option></select></label>
+    </div>
+    <p class="tiny muted" id="suggest"></p>
+    <fieldset class="car-box">
+      <legend>Paciente</legend>
+      <div class="g3c">
+        <label>Nombre y apellido(s)<input name="nombre" required maxlength="80" placeholder="Ej.: Laura Martínez"></label>
+        <label>Teléfono<input name="telefono" type="tel" required maxlength="20" placeholder="Ej.: 611 22 33 44"></label>
+        <label>Email<input name="email" type="email" maxlength="100" placeholder="(opcional)"></label>
+      </div>
+      <div class="seg-p">
+        <label class="chk"><input type="checkbox" name="primeraVisita"> Primera visita a la clínica</label>
+        <label class="chk"><input type="checkbox" name="recordado"> Recordatorio enviado</label>
+      </div>
+    </fieldset>
+    <label>Lo que cuenta el paciente<textarea name="observaciones" rows="2" maxlength="600" placeholder="Qué le gustaría mejorar, si viene con alguien…"></textarea></label>
+    <label>Notas clínicas internas <small class="muted">(producto, lote, plan de sesiones… no las ve el paciente; la historia clínica completa, en vuestro software clínico)</small><textarea name="notasInternas" rows="2" maxlength="600"></textarea></label>
+    <div class="warn" id="resWarn" hidden></div>
+    <p class="err" id="resErr" hidden></p>
+    <div class="dlg-foot">
+      <button class="btn danger ghost" type="button" id="resDelete" hidden>Eliminar</button>
+      <a class="btn ghost" id="resWa" target="_blank" rel="noopener" hidden>💬 WhatsApp</a>
+      <span class="grow"></span>
+      <button class="btn ghost" type="button" data-close>Cerrar</button>
+      <button class="btn primary" type="submit" id="resSave">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/demo-api.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>
